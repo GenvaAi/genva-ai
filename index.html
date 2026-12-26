@@ -14,6 +14,9 @@ button,a{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh
 @media(min-width:701px){.sidebar{transform:none!important}}
 
 .auth-fields{display:grid;gap:10px;margin-top:15px}.auth-fields input{width:100%;background:#0d0e1c;border:1px solid #343653;color:white;border-radius:10px;padding:12px;outline:none}.auth-status{font-size:12px;color:#c9c9df;line-height:1.5;min-height:18px;margin-top:10px}.auth-switch{border:0;background:transparent;color:#c4aaff;text-decoration:underline;padding:8px 0;font-size:12px}
+
+.register-button{border:1px solid #8b5cf6;background:linear-gradient(135deg,#6d45d7,#a34acb);color:#fff;padding:9px 13px;border-radius:10px;font-size:12px;font-weight:700}
+.account-fields{display:grid;gap:10px;margin-top:14px}.account-fields input,.account-fields select{width:100%;background:#0d0e1c;border:1px solid #343653;color:white;border-radius:10px;padding:12px;outline:none}.account-fields label{font-size:11px;color:#c9c9df}.account-fields .account-row{display:grid;gap:5px}.account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.account-actions button,.account-fields button{border:1px solid #45416b;background:#25213f;color:#fff;padding:10px 12px;border-radius:9px;font-size:12px}.account-status{font-size:12px;line-height:1.5;color:#c9c9df;overflow-wrap:anywhere}.profile-detail{padding:10px 12px;border:1px solid #292b49;border-radius:10px;background:#111225;font-size:12px;overflow-wrap:anywhere}.profile-detail b{display:block;color:#9fa2c4;font-size:10px;margin-bottom:4px;font-weight:600}
 </style>
 </head>
 <body>
@@ -40,7 +43,7 @@ button,a{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh
 <main class="main">
   <header class="topbar">
     <div style="display:flex;align-items:center;gap:12px"><button class="pill menu-btn" id="menuBtn">☰</button><div class="crumb" data-en="Workspace / Dashboard" data-hi="वर्कस्पेस / डैशबोर्ड">Workspace / Dashboard</div></div>
-    <div class="top-actions"><button class="pill" id="langBtn">हिंदी</button><button class="pill" id="loginBtn" data-en="Sign in" data-hi="लॉग इन">Sign in</button><div class="profile-wrap"><button class="avatar" id="avatarBtn" type="button" aria-label="Profile menu">G</button><div class="profile-menu" id="profileMenu"><div class="profile-email" id="profileEmail">Guest</div><button data-profile="profile">My Profile</button><button data-profile="history">My Creations</button><button data-profile="credits">Credits &amp; Plans</button><button data-profile="settings">Settings</button><button data-profile="logout">Logout</button></div></div></div>
+    <div class="top-actions"><button class="pill" id="langBtn">हिंदी</button><button class="register-button" id="registerBtn" type="button">Register</button><button class="pill" id="loginBtn" data-en="Login" data-hi="लॉग इन">Login</button><div class="profile-wrap"><button class="avatar" id="avatarBtn" type="button" aria-label="Profile menu">G</button><div class="profile-menu" id="profileMenu"><div class="profile-email" id="profileEmail">Guest</div><button data-profile="profile">My Profile</button><button data-profile="history">My Creations</button><button data-profile="credits">Credits &amp; Plans</button><button data-profile="settings">Settings</button><button data-profile="logout">Logout</button></div></div></div>
   </header>
   <section class="hero">
     <div><div class="eyebrow" data-en="YOUR AI CREATIVE STUDIO" data-hi="आपका एआई क्रिएटिव स्टूडियो">YOUR AI CREATIVE STUDIO</div><h1 data-en-html="Create Anything<br><span class='gradient'>With AI.</span>" data-hi-html="AI से बनाएँ<br><span class='gradient'>कुछ भी नया।</span>">Create Anything<br><span class="gradient">With AI.</span></h1><p data-en="Turn your ideas into videos, images, voiceovers and more. Your creative journey starts here." data-hi="अपने आइडिया को वीडियो, इमेज, आवाज़ और बहुत कुछ में बदलें। आपकी क्रिएटिव यात्रा यहीं से शुरू होती है।">Turn your ideas into videos, images, voiceovers and more. Your creative journey starts here.</p><button class="primary" data-open-tool="video" data-en="Start creating  →" data-hi="बनाना शुरू करें  →">Start creating →</button></div>
@@ -73,24 +76,25 @@ function openTool(key){if(!window.genvaSignedIn){window.genvaPendingTool=key;if(
 $$('[data-tool]').forEach(b=>b.addEventListener('click',()=>{ $('#sidebar').classList.remove('open'); $$('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');openTool(b.dataset.tool)}));
 $$('[data-card]').forEach(c=>c.addEventListener('click',()=>openTool(c.dataset.card)));
 $$('[data-open-tool]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.openTool)));
-$('#closeModal').onclick=()=>$('#modalWrap').classList.remove('show');
+$('#closeModal').onclick=()=>{$('#modalWrap').classList.remove('show');const p=$('#genvaAccountFields');if(p)p.style.display='none';};
 $('#modalWrap').addEventListener('click',e=>{if(e.target.id==='modalWrap')$('#modalWrap').classList.remove('show')});
 $('#demoBtn').onclick=()=>{ $('#modalNotice').textContent=lang==='en'?'This is a front-end preview. Connect a secure AI API on the server to generate real content.':'यह फ्रंट-एंड प्रीव्यू है। असली कंटेंट बनाने के लिए सर्वर पर सुरक्षित AI API जोड़नी होगी।'; };
 $('#menuBtn').onclick=(e)=>{e.stopPropagation();$('#sidebar').classList.toggle('open');};
 document.addEventListener('click',e=>{const sidebar=$('#sidebar'),menuButton=$('#menuBtn');if(sidebar.classList.contains('open')&&!sidebar.contains(e.target)&&!menuButton.contains(e.target)){sidebar.classList.remove('open');}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sidebar').classList.remove('open');});
 
-function setLang(){lang=lang==='en'?'hi':'en';document.documentElement.lang=lang;$$('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);$$('[data-en-html]').forEach(el=>el.innerHTML=el.dataset[lang+'Html']);$('#langBtn').textContent=lang==='en'?'हिंदी':'English';$('#loginBtn').textContent=lang==='en'?'Sign in':'लॉग इन';}
+function setLang(){lang=lang==='en'?'hi':'en';document.documentElement.lang=lang;$$('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);$$('[data-en-html]').forEach(el=>el.innerHTML=el.dataset[lang+'Html']);$('#langBtn').textContent=lang==='en'?'हिंदी':'English';$('#loginBtn').textContent=lang==='en'?'Login':'लॉग इन';}
 $('#langBtn').onclick=setLang;
 $('#loginBtn').onclick=()=>{ if(window.openGenvaAuth) window.openGenvaAuth(); };
 </script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getDatabase, ref, set, update } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import { getDatabase, ref, set, update, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 import {
   getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  onAuthStateChanged, signOut
+  sendPasswordResetEmail, onAuthStateChanged, signOut, updateProfile,
+  updatePassword, updateEmail, sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig = {
@@ -103,120 +107,198 @@ const firebaseConfig = {
   measurementId: "G-9NTWH18DB9",
   databaseURL: "https://genva-ai-default-rtdb.asia-southeast1.firebasedatabase.app"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const database = getDatabase(app);
 let authMode = "login";
+let currentUser = null;
+const $ = s => document.querySelector(s);
+const isHindi = () => document.documentElement.lang === 'hi';
+const say = (en, hi) => isHindi() ? hi : en;
 
-function authMarkup() {
-  document.getElementById("demoBtn").style.display = "";
-  document.getElementById("modalTitle").textContent = authMode === "login" ? "GENVA AI — Sign in" : "GENVA AI — Create account";
-  document.getElementById("modalDesc").textContent = authMode === "login" ? "Sign in with your email and password." : "Create your GENVA AI account with your email.";
-  document.getElementById("promptLabel").style.display = "none";
-  document.getElementById("promptInput").style.display = "none";
-  document.getElementById("modalNotice").textContent = "Your account is secured by Firebase Authentication.";
-  const modal = document.querySelector(".modal");
-  let fields = document.getElementById("genvaAuthFields");
+function ensureFields() {
+  const modal = document.querySelector('.modal');
+  let fields = document.getElementById('genvaAuthFields');
   if (!fields) {
-    fields = document.createElement("div");
-    fields.id = "genvaAuthFields";
-    fields.className = "auth-fields";
+    fields = document.createElement('div');
+    fields.id = 'genvaAuthFields'; fields.className = 'auth-fields';
     fields.innerHTML = `
+      <input id="genvaName" type="text" autocomplete="name" placeholder="Full name" aria-label="Full name" style="display:none">
       <input id="genvaEmail" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address">
       <input id="genvaPassword" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)" aria-label="Password">
+      <button class="auth-switch" id="genvaForgotPassword" type="button" style="display:none;text-align:right">Forgot password?</button>
       <div class="auth-status" id="genvaAuthStatus" role="status"></div>
       <button class="auth-switch" id="genvaAuthSwitch" type="button"></button>`;
-    modal.insertBefore(fields, modal.querySelector(".modal-actions"));
+    modal.insertBefore(fields, modal.querySelector('.modal-actions'));
   }
-  fields.style.display = "grid";
-  document.getElementById("genvaAuthStatus").textContent = "";
-  document.getElementById("genvaAuthSwitch").textContent = authMode === "login" ? "New here? Create an account" : "Already registered? Sign in";
-  document.getElementById("genvaAuthSwitch").onclick = () => {
-    authMode = authMode === "login" ? "register" : "login";
-    authMarkup();
-  };
-  document.getElementById("demoBtn").textContent = authMode === "login" ? "Sign in" : "Create account";
-  document.getElementById("demoBtn").onclick = submitAuth;
-  document.getElementById("modalWrap").classList.add("show");
+  return fields;
+}
+function authMarkup() {
+  document.getElementById('demoBtn').style.display = '';
+  document.getElementById('modalTitle').textContent = authMode === 'login' ? say('GENVA AI — Login','GENVA AI — लॉग इन') : say('GENVA AI — Register','GENVA AI — रजिस्टर');
+  document.getElementById('modalDesc').textContent = authMode === 'login' ? say('Sign in with your email and password.','अपने ईमेल और पासवर्ड से लॉग इन करें।') : say('Create your account with your name, email and password.','अपना नाम, ईमेल और पासवर्ड देकर अकाउंट बनाएँ।');
+  document.getElementById('promptLabel').style.display = 'none';
+  document.getElementById('promptInput').style.display = 'none';
+  document.getElementById('modalNotice').textContent = say('Your account is secured by Firebase Authentication.','आपका अकाउंट Firebase Authentication से सुरक्षित है।');
+  const fields = ensureFields(); fields.style.display = 'grid';
+  const name = document.getElementById('genvaName'); name.style.display = authMode === 'register' ? 'block' : 'none'; name.required = authMode === 'register';
+  name.placeholder = say('Full name','पूरा नाम');
+  document.getElementById('genvaEmail').placeholder = say('Email address','ईमेल पता');
+  document.getElementById('genvaPassword').placeholder = say('Password (at least 6 characters)','पासवर्ड (कम से कम 6 अक्षर)');
+  document.getElementById('genvaAuthStatus').textContent = '';
+  const forgot = document.getElementById('genvaForgotPassword');
+  forgot.style.display = authMode === 'login' ? 'block' : 'none'; forgot.textContent = say('Forgot password?','पासवर्ड भूल गए?'); forgot.onclick = sendGenvaPasswordReset;
+  const switcher = document.getElementById('genvaAuthSwitch');
+  switcher.textContent = authMode === 'login' ? say('New here? Register','नए हैं? रजिस्टर करें') : say('Already registered? Login','पहले से अकाउंट है? लॉग इन करें');
+  switcher.onclick = () => { authMode = authMode === 'login' ? 'register' : 'login'; authMarkup(); };
+  document.getElementById('demoBtn').textContent = authMode === 'login' ? say('Login','लॉग इन') : say('Create account','अकाउंट बनाएँ');
+  document.getElementById('demoBtn').onclick = submitAuth;
+  document.getElementById('modalWrap').classList.add('show');
 }
 window.openGenvaAuth = authMarkup;
+window.openGenvaRegister = () => { authMode = 'register'; authMarkup(); };
 
+async function sendGenvaPasswordReset() {
+  const email = document.getElementById('genvaEmail').value.trim();
+  const status = document.getElementById('genvaAuthStatus');
+  if (!email) { status.textContent = say('Enter your registered email address first.','पहले अपना रजिस्टर्ड ईमेल लिखें।'); return; }
+  status.textContent = say('Sending reset link…','रीसेट लिंक भेजा जा रहा है…');
+  try { await sendPasswordResetEmail(auth, email); status.textContent = say('Password reset link sent. Check your inbox and spam folder.','पासवर्ड रीसेट लिंक भेज दिया गया है। Inbox और Spam फ़ोल्डर देखें।'); }
+  catch (e) { status.textContent = friendlyError(e); }
+}
+function friendlyError(error) {
+  const map = {
+    'auth/email-already-in-use':'This email is already registered. Please login.',
+    'auth/invalid-email':'Please enter a valid email address.',
+    'auth/weak-password':'Choose a password with at least 6 characters.',
+    'auth/invalid-credential':'Email or password is incorrect.',
+    'auth/user-not-found':'No account was found for this email.',
+    'auth/requires-recent-login':'For security, log out and log in again, then retry this change.',
+    'auth/too-many-requests':'Too many attempts. Please try again later.',
+    'auth/network-request-failed':'Network error. Check your internet connection.',
+    'PERMISSION_DENIED':'Database access was denied. Check that your Realtime Database rules are published.'
+  };
+  return map[error.code] || error.message || 'Something went wrong. Please try again.';
+}
 async function submitAuth() {
-  const email = document.getElementById("genvaEmail").value.trim();
-  const password = document.getElementById("genvaPassword").value;
-  const status = document.getElementById("genvaAuthStatus");
-  status.textContent = "Please wait…";
+  const email = document.getElementById('genvaEmail').value.trim();
+  const password = document.getElementById('genvaPassword').value;
+  const fullName = document.getElementById('genvaName').value.trim();
+  const status = document.getElementById('genvaAuthStatus'); status.textContent = say('Please wait…','कृपया इंतज़ार करें…');
   try {
-    if (!email || !password) throw new Error("Enter your email and password.");
-    if (authMode === "register") {
+    if (!email || !password) throw new Error(say('Enter your email and password.','ईमेल और पासवर्ड भरें।'));
+    if (authMode === 'register' && !fullName) throw new Error(say('Enter your full name.','अपना पूरा नाम लिखें।'));
+    if (authMode === 'register') {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
-      await set(ref(database, `users/${credential.user.uid}/profile`), {
-        email: credential.user.email,
-        createdAt: Date.now(),
-        lastLoginAt: Date.now()
-      });
-      status.textContent = "Account created and profile saved.";
+      await updateProfile(credential.user, { displayName: fullName });
+      await set(ref(database, `users/${credential.user.uid}/profile`), { fullName, email: credential.user.email, createdAt: Date.now(), lastLoginAt: Date.now(), emailVerified: credential.user.emailVerified });
+      status.textContent = say('Account created.','अकाउंट बन गया।');
     } else {
       const credential = await signInWithEmailAndPassword(auth, email, password);
-      await update(ref(database, `users/${credential.user.uid}/profile`), {
-        email: credential.user.email,
-        lastLoginAt: Date.now()
-      });
-      status.textContent = "Signed in successfully. Profile synced.";
+      await update(ref(database, `users/${credential.user.uid}/profile`), { email: credential.user.email, lastLoginAt: Date.now(), fullName: credential.user.displayName || '' });
+      status.textContent = say('Login successful.','लॉग इन सफल रहा।');
     }
-    setTimeout(() => document.getElementById("modalWrap").classList.remove("show"), 700);
-  } catch (error) {
-    const messages = {
-      "auth/email-already-in-use": "This email is already registered. Please sign in.",
-      "auth/invalid-email": "Please enter a valid email address.",
-      "auth/weak-password": "Choose a password with at least 6 characters.",
-      "auth/invalid-credential": "Email or password is incorrect.",
-      "auth/network-request-failed": "Network error. Check your internet connection."
-    };
-    status.textContent = error.code === "PERMISSION_DENIED"
-      ? "Database rules are not published yet. Follow the setup steps to enable secure user access."
-      : (messages[error.code] || error.message || "Could not complete sign-in. Try again.");
-  }
+    setTimeout(() => document.getElementById('modalWrap').classList.remove('show'), 500);
+  } catch (e) { status.textContent = friendlyError(e); }
 }
 
-onAuthStateChanged(auth, user => {
-  window.genvaSignedIn = !!user;
-  const btn = document.getElementById("loginBtn");
-  const avatar = document.getElementById("avatarBtn");
-  const menu = document.getElementById("profileMenu");
-  const emailLabel = document.getElementById("profileEmail");
-  if (user) {
-    btn.textContent = document.documentElement.lang === "hi" ? "लॉग आउट" : "Sign out";
-    btn.onclick = async () => { try { await signOut(auth); menu.classList.remove("show"); } catch (e) { alert("Sign out failed. Please try again."); } };
-    avatar.textContent = (user.email || "G").slice(0,1).toUpperCase();
-    avatar.title = "Profile menu";
-    emailLabel.textContent = user.email || "Signed in";
-    const pending = window.genvaPendingTool;
-    if (pending) { window.genvaPendingTool = null; document.getElementById("modalWrap").classList.remove("show"); openTool(pending); }
+function showAccountPanel(kind) {
+  if (!currentUser) { authMarkup(); return; }
+  const title = document.getElementById('modalTitle');
+  const desc = document.getElementById('modalDesc');
+  const notice = document.getElementById('modalNotice');
+  document.getElementById('promptLabel').style.display = 'none';
+  document.getElementById('promptInput').style.display = 'none';
+  document.getElementById('demoBtn').style.display = 'none';
+  let fields = ensureFields(); fields.style.display = 'none';
+  let panel = document.getElementById('genvaAccountFields');
+  if (!panel) { panel = document.createElement('div'); panel.id = 'genvaAccountFields'; panel.className = 'account-fields'; document.querySelector('.modal').insertBefore(panel, document.querySelector('.modal-actions')); }
+  panel.style.display = 'grid';
+  if (kind === 'profile') {
+    title.textContent = say('My Profile','मेरी प्रोफ़ाइल'); desc.textContent = say('Your account information','आपके अकाउंट की जानकारी');
+    const created = currentUser.metadata?.creationTime ? new Date(currentUser.metadata.creationTime).toLocaleString() : '—';
+    const name = currentUser.displayName || '';
+    panel.innerHTML = `
+      <div class="account-row"><label>${say('Full name','पूरा नाम')}</label><input id="editFullName" value=""></div>
+      <div class="profile-detail"><b>Email</b><span id="profileEmailValue"></span></div>
+      <div class="profile-detail"><b>${say('Account ID','अकाउंट ID')}</b><span id="profileUidValue"></span></div>
+      <div class="profile-detail"><b>${say('Account created','अकाउंट बना')}</b><span>${created}</span></div>
+      <div class="profile-detail"><b>${say('Email verification','ईमेल सत्यापन')}</b><span>${currentUser.emailVerified ? say('Verified','सत्यापित') : say('Not verified','सत्यापित नहीं')}</span></div>
+      <div class="account-actions"><button id="saveProfileBtn">${say('Save profile','प्रोफ़ाइल सेव करें')}</button><button id="verifyEmailBtn">${say('Send verification email','वेरिफिकेशन ईमेल भेजें')}</button></div>
+      <div class="account-status" id="accountStatus"></div>`;
+    document.getElementById('editFullName').value = name;
+    document.getElementById('profileEmailValue').textContent = currentUser.email || '—';
+    document.getElementById('profileUidValue').textContent = currentUser.uid;
+    document.getElementById('saveProfileBtn').onclick = async () => {
+      const fullName = document.getElementById('editFullName').value.trim(); const s = document.getElementById('accountStatus');
+      if (!fullName) { s.textContent = say('Enter your name.','अपना नाम लिखें।'); return; }
+      try { await updateProfile(currentUser,{displayName:fullName}); await update(ref(database,`users/${currentUser.uid}/profile`),{fullName,email:currentUser.email}); s.textContent=say('Profile updated.','प्रोफ़ाइल अपडेट हो गई।'); document.getElementById('avatarBtn').textContent=fullName.charAt(0).toUpperCase(); }
+      catch(e){s.textContent=friendlyError(e);}
+    };
+    document.getElementById('verifyEmailBtn').onclick = async () => { const s=document.getElementById('accountStatus'); try { await sendEmailVerification(currentUser); s.textContent=say('Verification email sent. Check your inbox.','वेरिफिकेशन ईमेल भेज दिया गया है। Inbox देखें।'); } catch(e){s.textContent=friendlyError(e);} };
   } else {
-    btn.textContent = document.documentElement.lang === "hi" ? "लॉग इन" : "Sign in";
-    btn.onclick = () => window.openGenvaAuth();
-    avatar.textContent = "G"; avatar.title = "Sign in to open profile"; emailLabel.textContent = "Guest"; menu.classList.remove("show");
+    title.textContent = say('Settings','सेटिंग्स'); desc.textContent = say('Language, password and account security','भाषा, पासवर्ड और अकाउंट सुरक्षा');
+    panel.innerHTML = `
+      <div class="account-row"><label>${say('Website language','वेबसाइट की भाषा')}</label><select id="settingLanguage"><option value="en">English</option><option value="hi">हिंदी</option></select></div>
+      <div class="account-row"><label>${say('New password (at least 6 characters)','नया पासवर्ड (कम से कम 6 अक्षर)')}</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="New password"></div>
+      <div class="account-row"><label>${say('Confirm new password','नया पासवर्ड दोबारा लिखें')}</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm password"></div>
+      <div class="account-actions"><button id="changePasswordBtn">${say('Change password','पासवर्ड बदलें')}</button><button id="forgotFromSettings">${say('Forgot password email','पासवर्ड रीसेट ईमेल')}</button></div>
+      <div class="account-row"><label>${say('New email address','नया ईमेल पता')}</label><input id="newEmail" type="email" placeholder="New email address"></div>
+      <div class="account-actions"><button id="changeEmailBtn">${say('Change email','ईमेल बदलें')}</button></div>
+      <div class="account-status" id="accountStatus"></div>
+      <div class="profile-detail">${say('Security note: changing your email or password may require you to log in again.','सुरक्षा: ईमेल या पासवर्ड बदलने के लिए दोबारा लॉग इन करना पड़ सकता है।')}</div>`;
+    document.getElementById('settingLanguage').value = isHindi() ? 'hi' : 'en';
+    document.getElementById('settingLanguage').onchange = e => { if ((e.target.value==='hi') !== isHindi()) document.getElementById('langBtn').click(); };
+    document.getElementById('changePasswordBtn').onclick = async () => {
+      const p=document.getElementById('newPassword').value, c=document.getElementById('confirmPassword').value, s=document.getElementById('accountStatus');
+      if(p.length<6){s.textContent=say('Password must be at least 6 characters.','पासवर्ड कम से कम 6 अक्षर का होना चाहिए।');return;}
+      if(p!==c){s.textContent=say('Passwords do not match.','दोनों पासवर्ड एक जैसे नहीं हैं।');return;}
+      try { await updatePassword(currentUser,p); s.textContent=say('Password changed successfully.','पासवर्ड बदल गया।'); document.getElementById('newPassword').value='';document.getElementById('confirmPassword').value=''; }
+      catch(e){s.textContent=friendlyError(e);}
+    };
+    document.getElementById('forgotFromSettings').onclick = async () => { const s=document.getElementById('accountStatus'); try { await sendPasswordResetEmail(auth,currentUser.email); s.textContent=say('Password reset link sent to your email.','पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है।'); } catch(e){s.textContent=friendlyError(e);} };
+    document.getElementById('changeEmailBtn').onclick = async () => { const email=document.getElementById('newEmail').value.trim(), s=document.getElementById('accountStatus'); if(!email){s.textContent=say('Enter your new email address.','नया ईमेल पता लिखें।');return;} try { await updateEmail(currentUser,email); await update(ref(database,`users/${currentUser.uid}/profile`),{email}); s.textContent=say('Email updated.','ईमेल अपडेट हो गया।'); document.getElementById('profileEmail').textContent=email; } catch(e){s.textContent=friendlyError(e);} };
+  }
+  notice.textContent = say('Account changes are saved securely with Firebase.','अकाउंट में बदलाव Firebase के ज़रिए सेव होते हैं।');
+  document.getElementById('modalWrap').classList.add('show');
+}
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user; window.genvaSignedIn = !!user;
+  const btn = document.getElementById('loginBtn'); const register = document.getElementById('registerBtn');
+  const avatar = document.getElementById('avatarBtn'); const menu = document.getElementById('profileMenu');
+  const emailLabel = document.getElementById('profileEmail');
+  if (user) {
+    btn.textContent = say('Logout','लॉग आउट'); btn.onclick = async () => { try { await signOut(auth); menu.classList.remove('show'); } catch(e) { alert(friendlyError(e)); } };
+    register.style.display = 'none';
+    avatar.textContent = (user.displayName || user.email || 'G').slice(0,1).toUpperCase(); avatar.title='Profile menu';
+    emailLabel.textContent = user.displayName ? `${user.displayName} · ${user.email}` : (user.email || 'Signed in');
+    try { await update(ref(database,`users/${user.uid}/profile`),{email:user.email,fullName:user.displayName||'',lastLoginAt:Date.now(),emailVerified:user.emailVerified}); } catch(e) { console.warn('Profile sync issue',e); }
+    const pending = window.genvaPendingTool; if (pending) { window.genvaPendingTool=null; document.getElementById('modalWrap').classList.remove('show'); if(window.openTool) window.openTool(pending); }
+  } else {
+    btn.textContent = say('Login','लॉग इन'); btn.onclick = () => { authMode='login'; authMarkup(); };
+    register.style.display = ''; avatar.textContent='G'; avatar.title='Login to open profile'; emailLabel.textContent='Guest'; menu.classList.remove('show');
   }
 });
-document.getElementById("avatarBtn").addEventListener("click", () => {
-  if (!window.genvaSignedIn) { window.openGenvaAuth(); return; }
-  document.getElementById("profileMenu").classList.toggle("show");
+document.getElementById('registerBtn').addEventListener('click', () => { authMode='register'; authMarkup(); });
+document.getElementById('avatarBtn').addEventListener('click', () => {
+  if (!window.genvaSignedIn) { authMode='login'; authMarkup(); return; }
+  document.getElementById('profileMenu').classList.toggle('show');
 });
-document.querySelectorAll("[data-profile]").forEach(item => item.addEventListener("click", () => {
-  const action=item.dataset.profile; document.getElementById("profileMenu").classList.remove("show");
-  if(action==="logout"){document.getElementById("loginBtn").click();return;}
-  if(action==="profile"){
-    document.getElementById("modalTitle").textContent="My Profile";
-    document.getElementById("modalDesc").textContent=document.getElementById("profileEmail").textContent;
-    document.getElementById("promptLabel").style.display="none"; document.getElementById("promptInput").style.display="none";
-    document.getElementById("modalNotice").textContent="Your account is signed in with Firebase Authentication.";
-    const fields=document.getElementById("genvaAuthFields");if(fields)fields.style.display="none";
-    document.getElementById("demoBtn").style.display="none";document.getElementById("modalWrap").classList.add("show");return;
-  }
-  openTool(action);
+document.querySelectorAll('[data-profile]').forEach(item => item.addEventListener('click', () => {
+  const action=item.dataset.profile; document.getElementById('profileMenu').classList.remove('show');
+  if(action==='logout'){document.getElementById('loginBtn').click();return;}
+  if(action==='profile' || action==='settings'){showAccountPanel(action);return;}
+  if(typeof window.openTool==='function') window.openTool(action);
 }));
+// Close dropdowns and the mobile sidebar when tapping outside.
+document.addEventListener('click', e => {
+  const menu=document.getElementById('profileMenu'), wrap=document.querySelector('.profile-wrap');
+  if(menu && wrap && !wrap.contains(e.target)) menu.classList.remove('show');
+  const sidebar=document.getElementById('sidebar'), menuBtn=document.getElementById('menuBtn');
+  if(sidebar?.classList.contains('open') && !sidebar.contains(e.target) && !menuBtn?.contains(e.target)) sidebar.classList.remove('open');
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape'){document.getElementById('profileMenu')?.classList.remove('show');document.getElementById('sidebar')?.classList.remove('open');document.getElementById('modalWrap')?.classList.remove('show');} });
 </script>
 
 </body>
