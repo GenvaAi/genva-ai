@@ -1,296 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0b16">
-<title>GENVA AI — Create Anything With AI</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b73">
+<title>STUDY POINT | Bihar Board</title>
 <style>
-:root{--bg:#090914;--panel:#121326;--panel2:#191b34;--line:#292b49;--text:#f7f7ff;--muted:#a5a7c3;--purple:#8b5cf6;--blue:#5b8cff;--pink:#d65cff;--green:#38d99a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#292052 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-button,a{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.sidebar{width:250px;padding:24px 16px;border-right:1px solid var(--line);background:#0d0d1b;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 28px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 8px 30px #8b5cf655}.brand-name{font-weight:850;letter-spacing:.8px;font-size:19px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}.nav-label{color:#777b9d;font-size:10px;letter-spacing:1.8px;font-weight:800;padding:12px 12px 8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#b9bad2;padding:12px;border-radius:11px;text-align:left;display:flex;align-items:center;gap:12px;font-size:13px}.nav button:hover,.nav button.active{background:#24203f;color:white}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:14px;background:#141428}.side-bottom strong{font-size:12px}.side-bottom p{font-size:11px;color:var(--muted);line-height:1.5}.main{margin-left:250px;width:calc(100% - 250px);padding:26px clamp(18px,4vw,48px) 60px;max-width:1500px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:34px}.crumb{font-size:12px;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#141428;color:#e8e8fb;padding:9px 13px;border-radius:10px;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6246bd,#b34bca);font-weight:800;font-size:12px;border:0;color:white;cursor:pointer}.profile-wrap{position:relative}.profile-menu{display:none;position:absolute;right:0;top:44px;width:205px;padding:8px;background:#17182e;border:1px solid #45416b;border-radius:13px;box-shadow:0 16px 45px #0009;z-index:30}.profile-menu.show{display:grid}.profile-menu button{border:0;background:transparent;color:#eee;text-align:left;padding:11px;border-radius:8px;font-size:12px}.profile-menu button:hover{background:#292344}.profile-email{padding:9px 10px;color:#a5a7c3;font-size:10px;overflow-wrap:anywhere;border-bottom:1px solid #292b49;margin-bottom:4px}.hero{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:30px;border:1px solid #39305e;border-radius:22px;background:linear-gradient(120deg,#21183e,#15162d 65%,#182044);overflow:hidden;position:relative}.hero:after{content:"✦";position:absolute;font-size:210px;right:8%;top:-65px;color:#ffffff0b}.eyebrow{font-size:11px;color:#c6a8ff;letter-spacing:2px;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(30px,4.5vw,49px);line-height:1.06;margin:13px 0 12px;letter-spacing:-1.8px}.gradient{background:linear-gradient(90deg,#c3a5ff,#6db8ff,#f2a3ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#c0bfd8;max-width:530px;font-size:14px;line-height:1.7;margin:0 0 22px}.primary{border:0;color:white;background:linear-gradient(100deg,#7655e8,#a64de0);padding:12px 17px;border-radius:11px;font-weight:750;font-size:13px;box-shadow:0 8px 25px #8b5cf633}.hero-art{width:190px;height:160px;flex:0 0 190px;display:grid;place-items:center;position:relative}.orb{width:130px;height:130px;border-radius:38px;background:linear-gradient(145deg,#6d54d9,#302d72 55%,#d45bda);box-shadow:0 0 65px #8d5df866;display:grid;place-items:center;font-size:53px;transform:rotate(-9deg)}.spark{position:absolute;color:#d7c5ff;font-size:23px}.s1{top:5px;right:18px}.s2{bottom:8px;left:4px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 0 15px}.section-head h2{font-size:19px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.small-link{font-size:12px;color:#c4aaff}.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tool{border:1px solid var(--line);background:linear-gradient(150deg,#17182e,#111222);border-radius:16px;padding:17px;min-height:150px;transition:.2s}.tool:hover{transform:translateY(-3px);border-color:#7560c5}.tool-icon{width:39px;height:39px;border-radius:12px;background:#302552;display:grid;place-items:center;font-size:20px;margin-bottom:15px}.tool h3{font-size:14px;margin:0 0 6px}.tool p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}.tag{display:inline-block;margin-top:12px;font-size:9px;color:#c5b1ff;background:#2a2145;padding:4px 7px;border-radius:20px}.bottom-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:25px}.panel{border:1px solid var(--line);background:#121326;border-radius:16px;padding:18px}.panel h3{margin:0 0 13px;font-size:14px}.activity{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid #24253e;font-size:12px}.activity span:last-child{color:var(--muted);font-size:10px}.credit-big{font-size:27px;font-weight:850;margin:4px 0}.muted{color:var(--muted);font-size:11px;line-height:1.6}.progress{height:7px;border-radius:10px;background:#292a45;margin:13px 0;overflow:hidden}.progress span{display:block;width:18%;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:10px}.footer{margin-top:32px;text-align:center;color:#6f718e;font-size:10px}.mobile-brand,.menu-btn{display:none}.modal-wrap{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:18px;z-index:20}.modal-wrap.show{display:grid}.modal{width:min(480px,100%);background:#17182e;border:1px solid #45416b;border-radius:18px;padding:22px;box-shadow:0 20px 80px #0009}.modal h2{margin:0 0 8px;font-size:20px}.modal p{font-size:12px;color:var(--muted);line-height:1.6}.modal label{display:block;font-size:11px;color:#c9c9df;margin:15px 0 7px}.modal textarea,.modal input{width:100%;background:#0d0e1c;border:1px solid #343653;color:white;border-radius:10px;padding:12px;outline:none}.modal textarea{min-height:95px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}.secondary{border:1px solid var(--line);background:#20213b;color:white;padding:10px 14px;border-radius:10px;font-size:12px}.notice{margin-top:12px;padding:11px;border-radius:10px;background:#1d2940;color:#bcd7ff;font-size:11px;line-height:1.5}
-@media(max-width:1050px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{width:130px;flex-basis:130px}.orb{width:105px;height:105px}}
-@media(max-width:700px){.sidebar{width:250px;transform:translateX(-100%);transition:.25s;box-shadow:20px 0 60px #0008}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:16px 15px 40px}.menu-btn{display:inline-flex}.topbar{margin-bottom:19px}.hero{padding:22px 19px}.hero-art{display:none}.hero h1{font-size:34px}.tools{gap:9px}.tool{padding:13px;min-height:143px}.bottom-grid{grid-template-columns:1fr}.section-head{margin-top:25px}.top-actions .pill{padding:8px}.brand{padding-bottom:20px}}
-@media(min-width:701px){.sidebar{transform:none!important}}
-
-.auth-fields{display:grid;gap:10px;margin-top:15px}.auth-fields input{width:100%;background:#0d0e1c;border:1px solid #343653;color:white;border-radius:10px;padding:12px;outline:none}.auth-status{font-size:12px;color:#c9c9df;line-height:1.5;min-height:18px;margin-top:10px}.auth-switch{border:0;background:transparent;color:#c4aaff;text-decoration:underline;padding:8px 0;font-size:12px}
-
-.register-button{border:1px solid #8b5cf6;background:linear-gradient(135deg,#6d45d7,#a34acb);color:#fff;padding:9px 13px;border-radius:10px;font-size:12px;font-weight:700}
-.account-fields{display:grid;gap:10px;margin-top:14px}.account-fields input,.account-fields select{width:100%;background:#0d0e1c;border:1px solid #343653;color:white;border-radius:10px;padding:12px;outline:none}.account-fields label{font-size:11px;color:#c9c9df}.account-fields .account-row{display:grid;gap:5px}.account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.account-actions button,.account-fields button{border:1px solid #45416b;background:#25213f;color:#fff;padding:10px 12px;border-radius:9px;font-size:12px}.account-status{font-size:12px;line-height:1.5;color:#c9c9df;overflow-wrap:anywhere}.profile-detail{padding:10px 12px;border:1px solid #292b49;border-radius:10px;background:#111225;font-size:12px;overflow-wrap:anywhere}.profile-detail b{display:block;color:#9fa2c4;font-size:10px;margin-bottom:4px;font-weight:600}
+:root{--navy:#123b73;--blue:#1768c5;--pale:#edf5ff;--ink:#17243a;--muted:#63748b;--line:#dce6f2;--white:#fff;--green:#168451}*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.layout{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:#102f5c;color:white;padding:22px 15px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;gap:11px;align-items:center;padding:5px 9px 25px}.logo{height:42px;width:42px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:20px;font-weight:900}.brand b{font-size:19px;letter-spacing:.4px}.brand small{display:block;color:#c4d9f4;font-size:10px;letter-spacing:1.5px;margin-top:2px}.nav-label{font-size:10px;letter-spacing:1.5px;color:#a9c4e6;padding:13px 10px 7px}.nav{display:grid;gap:5px}.nav button{border:0;text-align:left;padding:12px;border-radius:10px;background:transparent;color:#e6f0fc;font-size:13px}.nav button.active,.nav button:hover{background:#24538d}.side-note{margin-top:auto;background:#194477;padding:13px;border-radius:12px;font-size:11px;line-height:1.6;color:#d8e8fa}.main{margin-left:250px;padding:24px clamp(15px,4vw,45px) 55px;max-width:1500px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.crumb{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:9px;font-size:12px}.btn.primary{background:var(--blue);color:white;border-color:var(--blue);font-weight:700}.menu-btn{display:none}.hero{background:linear-gradient(120deg,#123b73,#2377cb);border-radius:20px;color:white;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.hero .eyebrow{font-size:11px;letter-spacing:1.7px;color:#d2e6ff;font-weight:800}.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.1;margin:10px 0}.hero p{color:#e0efff;line-height:1.7;font-size:14px;max-width:560px;margin:0 0 17px}.hero-art{font-size:80px;opacity:.9;padding:0 25px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 13px}.section-head h2{font-size:19px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.classes,.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.class-card,.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:17px}.class-card{cursor:pointer;transition:.15s}.class-card:hover{border-color:#75a9e7;transform:translateY(-2px)}.class-card strong{font-size:21px;color:var(--blue)}.class-card span{display:block;font-size:12px;color:var(--muted);margin-top:5px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{cursor:pointer}.card .ico{font-size:25px}.card h3{font-size:14px;margin:9px 0 5px}.card p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}.panel{margin-top:20px}.panel h3{font-size:15px;margin:0 0 12px}.muted{font-size:12px;color:var(--muted);line-height:1.6}.page{display:none}.page.active{display:block}.subject-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.subject{padding:13px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;color:var(--ink)}.subject:hover{background:var(--pale);border-color:#9fc5f1}.question{font-size:15px;font-weight:700;line-height:1.5;margin:12px 0}.answer{display:block;width:100%;padding:12px;text-align:left;border:1px solid var(--line);background:white;border-radius:9px;margin:8px 0;color:var(--ink)}.answer.selected{border-color:var(--blue);background:var(--pale)}.status{font-size:12px;color:var(--green);margin-top:10px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:white}.modal-wrap{position:fixed;inset:0;background:#07172c99;display:none;place-items:center;padding:15px;z-index:20}.modal-wrap.show{display:grid}.modal{background:white;width:min(440px,100%);border-radius:16px;padding:22px}.modal h2{font-size:19px;margin:0 0 7px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px}.footer{text-align:center;color:#8a98aa;font-size:10px;margin-top:28px}.admin-warning{background:#fff6df;border:1px solid #f1d58b;color:#785510;padding:12px;border-radius:10px;font-size:12px;line-height:1.6}
+@media(max-width:1000px){.classes{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.sidebar{transform:translateX(-105%);transition:.2s;box-shadow:10px 0 30px #0003}.sidebar.open{transform:translateX(0)}.main{margin:0;padding:14px 13px 35px}.menu-btn{display:inline-block}.hero{padding:22px}.hero-art{display:none}.hero h1{font-size:31px}.grid{gap:9px}.card{padding:13px}.subject-list{grid-template-columns:1fr}.topbar{margin-bottom:16px}}
 </style>
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="logo">G</div><div><div class="brand-name">GENVA AI</div><div class="brand-sub">CREATIVE STUDIO</div></div></div>
-  <div class="nav-label" data-en="WORKSPACE" data-hi="वर्कस्पेस">WORKSPACE</div>
-  <nav class="nav">
-    <button class="active" data-page="home"><span class="ico">⌂</span><span data-en="Dashboard" data-hi="डैशबोर्ड">Dashboard</span></button>
-    <button data-tool="video"><span class="ico">▣</span><span data-en="AI Video" data-hi="एआई वीडियो">AI Video</span></button>
-    <button data-tool="image"><span class="ico">▧</span><span data-en="AI Image" data-hi="एआई इमेज">AI Image</span></button>
-    <button data-tool="voice"><span class="ico">♫</span><span data-en="AI Voice" data-hi="एआई आवाज़">AI Voice</span></button>
-    <button data-tool="script"><span class="ico">✎</span><span data-en="AI Script Writer" data-hi="एआई स्क्रिप्ट लेखक">AI Script Writer</span></button>
-    <button data-tool="editor"><span class="ico">◫</span><span data-en="AI Video Editor" data-hi="एआई वीडियो एडिटर">AI Video Editor</span></button>
-  </nav>
-  <div class="nav-label" data-en="YOUR SPACE" data-hi="आपकी जगह">YOUR SPACE</div>
-  <nav class="nav">
-    <button data-tool="history"><span class="ico">◷</span><span data-en="My Creations" data-hi="मेरी रचनाएँ">My Creations</span></button>
-    <button data-tool="credits"><span class="ico">✧</span><span data-en="Credits & Plans" data-hi="क्रेडिट और प्लान">Credits & Plans</span></button>
-    <button data-tool="settings"><span class="ico">⚙</span><span data-en="Settings" data-hi="सेटिंग्स">Settings</span></button>
-  </nav>
-  <div class="side-bottom"><strong data-en="✨ Welcome to GENVA AI" data-hi="✨ GENVA AI में आपका स्वागत है">✨ Welcome to GENVA AI</strong><p data-en="Your creative space for AI-powered ideas. This is an early preview." data-hi="AI से नए आइडिया बनाने की आपकी जगह। यह शुरुआती प्रीव्यू है।">Your creative space for AI-powered ideas. This is an early preview.</p></div>
-</aside>
-<main class="main">
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:12px"><button class="pill menu-btn" id="menuBtn">☰</button><div class="crumb" data-en="Workspace / Dashboard" data-hi="वर्कस्पेस / डैशबोर्ड">Workspace / Dashboard</div></div>
-    <div class="top-actions"><button class="pill" id="langBtn">हिंदी</button><button class="register-button" id="registerBtn" type="button">Register</button><button class="pill" id="loginBtn" data-en="Login" data-hi="लॉग इन">Login</button><div class="profile-wrap"><button class="avatar" id="avatarBtn" type="button" aria-label="Profile menu">G</button><div class="profile-menu" id="profileMenu"><div class="profile-email" id="profileEmail">Guest</div><button data-profile="profile">My Profile</button><button data-profile="history">My Creations</button><button data-profile="credits">Credits &amp; Plans</button><button data-profile="settings">Settings</button><button data-profile="logout">Logout</button></div></div></div>
-  </header>
-  <section class="hero">
-    <div><div class="eyebrow" data-en="YOUR AI CREATIVE STUDIO" data-hi="आपका एआई क्रिएटिव स्टूडियो">YOUR AI CREATIVE STUDIO</div><h1 data-en-html="Create Anything<br><span class='gradient'>With AI.</span>" data-hi-html="AI से बनाएँ<br><span class='gradient'>कुछ भी नया।</span>">Create Anything<br><span class="gradient">With AI.</span></h1><p data-en="Turn your ideas into videos, images, voiceovers and more. Your creative journey starts here." data-hi="अपने आइडिया को वीडियो, इमेज, आवाज़ और बहुत कुछ में बदलें। आपकी क्रिएटिव यात्रा यहीं से शुरू होती है।">Turn your ideas into videos, images, voiceovers and more. Your creative journey starts here.</p><button class="primary" data-open-tool="video" data-en="Start creating  →" data-hi="बनाना शुरू करें  →">Start creating →</button></div>
-    <div class="hero-art"><span class="spark s1">✦</span><div class="orb">✧</div><span class="spark s2">✧</span></div>
-  </section>
-  <div class="section-head"><div><h2 data-en="Explore AI Tools" data-hi="AI टूल्स देखें">Explore AI Tools</h2><p data-en="Choose a tool and bring your idea to life." data-hi="एक टूल चुनें और अपने आइडिया को आकार दें।">Choose a tool and bring your idea to life.</p></div><span class="small-link" data-en="More tools coming soon" data-hi="और टूल जल्द आएँगे">More tools coming soon</span></div>
-  <section class="tools">
-    <article class="tool" data-card="video"><div class="tool-icon">🎬</div><h3 data-en="AI Video Generator" data-hi="AI वीडियो जनरेटर">AI Video Generator</h3><p data-en="Create video from a text prompt or image." data-hi="टेक्स्ट या फोटो से वीडियो बनाने का विकल्प।">Create video from a text prompt or image.</p><span class="tag">TEXT TO VIDEO</span></article>
-    <article class="tool" data-card="image"><div class="tool-icon">🖼️</div><h3 data-en="AI Image Generator" data-hi="AI इमेज जनरेटर">AI Image Generator</h3><p data-en="Turn your words into beautiful images." data-hi="अपने शब्दों से शानदार इमेज बनाएँ।">Turn your words into beautiful images.</p><span class="tag">TEXT TO IMAGE</span></article>
-    <article class="tool" data-card="voice"><div class="tool-icon">🎙️</div><h3 data-en="AI Voice Studio" data-hi="AI वॉइस स्टूडियो">AI Voice Studio</h3><p data-en="Prepare voiceovers from your text." data-hi="अपने टेक्स्ट से वॉइसओवर तैयार करें।">Prepare voiceovers from your text.</p><span class="tag">TEXT TO SPEECH</span></article>
-    <article class="tool" data-card="script"><div class="tool-icon">✍️</div><h3 data-en="AI Script Writer" data-hi="AI स्क्रिप्ट राइटर">AI Script Writer</h3><p data-en="Get ideas, hooks and video scripts." data-hi="आइडिया, हुक और वीडियो स्क्रिप्ट पाएँ।">Get ideas, hooks and video scripts.</p><span class="tag">AI WRITING</span></article>
-    <article class="tool" data-card="editor"><div class="tool-icon">🎞️</div><h3 data-en="AI Video Editor" data-hi="AI वीडियो एडिटर">AI Video Editor</h3><p data-en="A future space for simple video editing." data-hi="आसान वीडियो एडिटिंग के लिए आने वाला टूल।">A future space for simple video editing.</p><span class="tag">COMING SOON</span></article>
-    <article class="tool" data-card="avatar"><div class="tool-icon">✨</div><h3 data-en="AI Avatar" data-hi="AI अवतार">AI Avatar</h3><p data-en="Create presenter-style content with AI." data-hi="AI से प्रेजेंटर-स्टाइल कंटेंट बनाएँ।">Create presenter-style content with AI.</p><span class="tag">COMING SOON</span></article>
-    <article class="tool" data-card="subtitle"><div class="tool-icon">💬</div><h3 data-en="AI Subtitles" data-hi="AI सबटाइटल">AI Subtitles</h3><p data-en="Plan captions and subtitles for videos." data-hi="वीडियो के लिए कैप्शन और सबटाइटल।">Plan captions and subtitles for videos.</p><span class="tag">COMING SOON</span></article>
-    <article class="tool" data-card="background"><div class="tool-icon">✂️</div><h3 data-en="Background Remover" data-hi="बैकग्राउंड रिमूवर">Background Remover</h3><p data-en="A simple workspace for image cleanup." data-hi="फोटो का बैकग्राउंड हटाने का वर्कस्पेस।">A simple workspace for image cleanup.</p><span class="tag">COMING SOON</span></article>
-  </section>
-  <section class="bottom-grid">
-    <div class="panel"><h3 data-en="Recent activity" data-hi="हाल की गतिविधि">Recent activity</h3><div class="activity"><span>🎬 <b data-en="Video projects" data-hi="वीडियो प्रोजेक्ट">Video projects</b></span><span data-en="No projects yet" data-hi="अभी कोई प्रोजेक्ट नहीं">No projects yet</span></div><div class="activity"><span>🖼️ <b data-en="Image projects" data-hi="इमेज प्रोजेक्ट">Image projects</b></span><span data-en="No projects yet" data-hi="अभी कोई प्रोजेक्ट नहीं">No projects yet</span></div><div class="activity"><span>🎙️ <b data-en="Voice projects" data-hi="वॉइस प्रोजेक्ट">Voice projects</b></span><span data-en="No projects yet" data-hi="अभी कोई प्रोजेक्ट नहीं">No projects yet</span></div></div>
-    <div class="panel"><h3 data-en="Your free workspace" data-hi="आपका फ्री वर्कस्पेस">Your free workspace</h3><div class="credit-big">Demo</div><div class="muted" data-en="Preview mode — no AI credits are connected yet." data-hi="प्रीव्यू मोड — अभी AI क्रेडिट कनेक्ट नहीं हैं।">Preview mode — no AI credits are connected yet.</div><div class="progress"><span></span></div><div class="muted" data-en="Connect an AI provider later to enable real generation." data-hi="असली जनरेशन चालू करने के लिए बाद में AI प्रोवाइडर जोड़ें।">Connect an AI provider later to enable real generation.</div></div>
-  </section>
-  <div class="footer">© 2026 GENVA AI · <span data-en="Made for creative minds" data-hi="क्रिएटिव लोगों के लिए बनाया गया">Made for creative minds</span></div>
-</main>
-</div>
-<div class="modal-wrap" id="modalWrap"><div class="modal"><h2 id="modalTitle">AI Video Generator</h2><p id="modalDesc">Describe what you want to create.</p><label for="promptInput" id="promptLabel">Your prompt</label><textarea id="promptInput" placeholder="A cinematic scene of..."></textarea><div class="notice" id="modalNotice">Preview only: real AI generation will work after an AI service is connected.</div><div class="modal-actions"><button class="secondary" id="closeModal">Close</button><button class="primary" id="demoBtn">Preview request</button></div></div></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><div class="brand"><div class="logo">SP</div><div><b>STUDY POINT</b><small>BIHAR BOARD SPECIAL</small></div></div>
+<div class="nav-label">मुख्य मेन्यू</div><nav class="nav"><button class="active" data-page="home">🏠 होम</button><button data-page="classes">📚 कक्षाएँ 9–12</button><button data-page="tests">📝 ऑनलाइन टेस्ट</button><button data-page="papers">📄 मॉडल पेपर</button><button data-page="results">🏆 मेरा रिजल्ट</button><button data-page="profile">👤 मेरी प्रोफाइल</button><button data-page="admin">🔐 एडमिन</button></nav><div class="side-note">बिहार बोर्ड के विद्यार्थियों के लिए पढ़ाई, अभ्यास और बेहतर तैयारी।</div></aside>
+<main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="btn menu-btn" id="menuBtn">☰</button><div class="crumb">STUDY POINT / <span id="crumb">होम</span></div></div><div class="actions"><button class="btn" id="langBtn">English</button><button class="btn primary" id="loginBtn">लॉगिन / रजिस्टर</button></div></header>
+<section class="page active" id="page-home"><div class="hero"><div><div class="eyebrow">BIHAR BOARD • CLASS 9–12</div><h1>आपकी पढ़ाई का<br>अगला कदम!</h1><p>कक्षा 9वीं, 10वीं, 11वीं और 12वीं के लिए Notes, Chapter-wise Tests और Model Papers एक ही जगह।</p><button class="btn primary" data-go="classes">अपनी कक्षा चुनें →</button></div><div class="hero-art">📚</div></div>
+<div class="section-head"><div><h2>अपनी कक्षा चुनें</h2><p>अपनी कक्षा के अनुसार पढ़ाई शुरू करें।</p></div></div><div class="classes"><div class="class-card" data-class="9"><strong>कक्षा 9</strong><span>Notes और अभ्यास टेस्ट</span></div><div class="class-card" data-class="10"><strong>कक्षा 10</strong><span>बोर्ड परीक्षा की तैयारी</span></div><div class="class-card" data-class="11"><strong>कक्षा 11</strong><span>विषयवार अध्ययन</span></div><div class="class-card" data-class="12"><strong>कक्षा 12</strong><span>बोर्ड परीक्षा की तैयारी</span></div></div>
+<div class="section-head"><div><h2>Study सुविधाएँ</h2><p>अपनी तैयारी को व्यवस्थित करें।</p></div></div><div class="grid"><div class="card" data-go="classes"><div class="ico">📖</div><h3>Chapter-wise Notes</h3><p>विषय और अध्याय के अनुसार नोट्स।</p></div><div class="card" data-go="tests"><div class="ico">✍️</div><h3>Online MCQ Test</h3><p>प्रश्न हल करें और अपना स्कोर देखें।</p></div><div class="card" data-go="papers"><div class="ico">📄</div><h3>Model Papers</h3><p>अभ्यास के लिए मॉडल पेपर।</p></div></div>
+<div class="panel"><h3>शुरुआत कैसे करें?</h3><p class="muted">पहले अपनी कक्षा चुनें। फिर विषय और अध्याय चुनकर नोट्स पढ़ें या उपलब्ध अभ्यास टेस्ट हल करें।</p></div></section>
+<section class="page" id="page-classes"><div class="section-head"><div><h2>कक्षा और विषय</h2><p id="classCaption">अपनी कक्षा चुनें।</p></div></div><div class="classes" id="classChoices"><div class="class-card" data-class="9"><strong>कक्षा 9</strong><span>विषय देखें</span></div><div class="class-card" data-class="10"><strong>कक्षा 10</strong><span>विषय देखें</span></div><div class="class-card" data-class="11"><strong>कक्षा 11</strong><span>विषय देखें</span></div><div class="class-card" data-class="12"><strong>कक्षा 12</strong><span>विषय देखें</span></div></div><div class="panel" id="subjectsPanel" style="display:none"><h3 id="subjectTitle">विषय</h3><div class="subject-list" id="subjectList"></div></div><div class="panel" id="chapterPanel" style="display:none"><h3 id="chapterTitle">अध्याय</h3><div id="chapterList" class="subject-list"></div></div></section>
+<section class="page" id="page-tests"><div class="section-head"><div><h2>ऑनलाइन टेस्ट</h2><p>अभी नमूना अभ्यास टेस्ट उपलब्ध है।</p></div></div><div class="card"><div class="ico">📝</div><h3>सामान्य ज्ञान – नमूना टेस्ट</h3><p>5 प्रश्न • अभ्यास के लिए</p><button class="btn primary" id="startTest" style="margin-top:13px">टेस्ट शुरू करें</button></div><div class="panel" id="testPanel" style="display:none"><div class="muted" id="testProgress">प्रश्न 1 / 5</div><div class="question" id="questionText"></div><div id="answers"></div><div class="status" id="testStatus"></div><button class="btn primary" id="nextQuestion">अगला प्रश्न</button></div></section>
+<section class="page" id="page-papers"><div class="section-head"><div><h2>मॉडल पेपर</h2><p>अध्ययन सामग्री एडमिन द्वारा जोड़ी जाएगी।</p></div></div><div class="panel"><h3>मॉडल पेपर जल्द उपलब्ध होंगे</h3><p class="muted">यहाँ कक्षा और विषय के अनुसार PDF मॉडल पेपर दिखेंगे।</p></div></section>
+<section class="page" id="page-results"><div class="section-head"><div><h2>मेरा रिजल्ट</h2><p>इस डिवाइस पर दिए गए नमूना टेस्ट का परिणाम।</p></div></div><div class="panel"><h3 id="resultText">अभी कोई टेस्ट पूरा नहीं हुआ है।</h3><p class="muted">ऑनलाइन साझा Rank List और सभी डिवाइस पर रिजल्ट के लिए सुरक्षित Database कनेक्शन अगले चरण में जोड़ा जाएगा।</p></div></section>
+<section class="page" id="page-profile"><div class="section-head"><div><h2>मेरी प्रोफाइल</h2><p>आपका लॉगिन विवरण।</p></div></div><div class="panel"><h3 id="profileEmail">अभी लॉगिन नहीं है</h3><p class="muted">विद्यार्थी खाता Firebase Authentication से लॉगिन होगा।</p></div></section>
+<section class="page" id="page-admin"><div class="section-head"><div><h2>एडमिन डैशबोर्ड</h2><p>सामग्री प्रबंधन के लिए सुरक्षित एडमिन सिस्टम।</p></div></div><div class="admin-warning">सुरक्षा के लिए एडमिन अधिकार केवल HTML में पासवर्ड डालकर नहीं दिए जाएँगे। टेस्ट/नोट्स जोड़ने, विद्यार्थी सूची और Rank List चालू करने से पहले Firebase Database Rules और Admin Role सुरक्षित तरीके से सेट करना जरूरी है।</div></section>
+<div class="footer">© 2026 STUDY POINT · Bihar Board Learning Portal</div></main></div>
+<div class="modal-wrap" id="authModal"><div class="modal"><h2 id="authTitle">STUDY POINT – लॉगिन</h2><p class="muted">अपने ईमेल और पासवर्ड से लॉगिन करें या नया खाता बनाएँ।</p><input class="field" id="email" type="email" placeholder="ईमेल पता" autocomplete="email"><input class="field" id="password" type="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)" autocomplete="current-password"><div id="authStatus" class="muted"></div><div class="modal-actions"><button class="btn" id="closeAuth">बंद करें</button><button class="btn" id="switchAuth">नया खाता बनाएँ</button><button class="btn primary" id="submitAuth">लॉगिन</button></div></div></div>
 <script>
-const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
-let lang='en';
-const names={video:['AI Video Generator','Describe a video you want to create.','Your video prompt'],image:['AI Image Generator','Describe the image you want to create.','Your image prompt'],voice:['AI Voice Studio','Paste text for a future voiceover tool.','Text for voiceover'],script:['AI Script Writer','Describe your topic, audience and video length.','Script topic'],editor:['AI Video Editor','Video editing tools will be added in a future update.','What would you like to edit?'],avatar:['AI Avatar','AI avatar creation will be added later.','Describe your avatar'],subtitle:['AI Subtitles','Subtitle tools will be added later.','Video or subtitle details'],background:['Background Remover','Image tools will be added later.','Image details'],history:['My Creations','Your generated projects will appear here after generation is connected.','Search your creations'],credits:['Credits & Plans','Credit plans will be added when generation costs are configured.',''],settings:['Settings','Language and account settings.','']};
-function openTool(key){if(key==='settings' && window.openGenvaSettings){window.openGenvaSettings();$('#sidebar').classList.remove('open');return;}if(!window.genvaSignedIn){window.genvaPendingTool=key;if(window.openGenvaAuth)window.openGenvaAuth();return;}let authFields=$("#genvaAuthFields");if(authFields)authFields.style.display="none";$("#demoBtn").style.display="";let n=names[key]||names.video;$('#modalTitle').textContent=n[0];$('#modalDesc').textContent=n[1];$('#promptLabel').textContent=n[2];$('#promptInput').value='';$('#promptInput').style.display=n[2]?'block':'none';$('#promptLabel').style.display=n[2]?'block':'none';$('#modalWrap').classList.add('show');$('#sidebar').classList.remove('open')}
-$$('[data-tool]').forEach(b=>b.addEventListener('click',()=>{ $('#sidebar').classList.remove('open'); $$('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');openTool(b.dataset.tool)}));
-$$('[data-card]').forEach(c=>c.addEventListener('click',()=>openTool(c.dataset.card)));
-$$('[data-open-tool]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.openTool)));
-$('#closeModal').onclick=()=>{$('#modalWrap').classList.remove('show');const p=$('#genvaAccountFields');if(p)p.style.display='none';};
-$('#modalWrap').addEventListener('click',e=>{if(e.target.id==='modalWrap')$('#modalWrap').classList.remove('show')});
-$('#demoBtn').onclick=()=>{ $('#modalNotice').textContent=lang==='en'?'This is a front-end preview. Connect a secure AI API on the server to generate real content.':'यह फ्रंट-एंड प्रीव्यू है। असली कंटेंट बनाने के लिए सर्वर पर सुरक्षित AI API जोड़नी होगी।'; };
-$('#menuBtn').onclick=(e)=>{e.stopPropagation();$('#sidebar').classList.toggle('open');};
-document.addEventListener('click',e=>{const sidebar=$('#sidebar'),menuButton=$('#menuBtn');if(sidebar.classList.contains('open')&&!sidebar.contains(e.target)&&!menuButton.contains(e.target)){sidebar.classList.remove('open');}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sidebar').classList.remove('open');});
-
-function setLang(){lang=lang==='en'?'hi':'en';document.documentElement.lang=lang;$$('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);$$('[data-en-html]').forEach(el=>el.innerHTML=el.dataset[lang+'Html']);$('#langBtn').textContent=lang==='en'?'हिंदी':'English';$('#loginBtn').textContent=lang==='en'?'Login':'लॉग इन';}
-$('#langBtn').onclick=setLang;
-$('#loginBtn').onclick=()=>{ if(window.openGenvaAuth) window.openGenvaAuth(); };
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);let selectedClass='10',authMode='login',current=0,score=0,chosen=null;
+const subjects={9:['हिंदी','अंग्रेज़ी','गणित','विज्ञान','सामाजिक विज्ञान'],10:['हिंदी','अंग्रेज़ी','गणित','विज्ञान','सामाजिक विज्ञान'],11:['हिंदी','अंग्रेज़ी','भौतिक विज्ञान','रसायन विज्ञान','जीव विज्ञान','गणित','इतिहास','भूगोल','राजनीति विज्ञान','अर्थशास्त्र'],12:['हिंदी','अंग्रेज़ी','भौतिक विज्ञान','रसायन विज्ञान','जीव विज्ञान','गणित','इतिहास','भूगोल','राजनीति विज्ञान','अर्थशास्त्र']};
+const sample=[{q:'बिहार की राजधानी क्या है?',a:['पटना','गया','भागलपुर','दरभंगा'],c:0},{q:'भारत का संविधान कब लागू हुआ?',a:['15 अगस्त 1947','26 जनवरी 1950','2 अक्टूबर 1950','26 नवंबर 1949'],c:1},{q:'सौरमंडल का सबसे बड़ा ग्रह कौन है?',a:['पृथ्वी','मंगल','बृहस्पति','शुक्र'],c:2},{q:'जल का रासायनिक सूत्र क्या है?',a:['CO₂','O₂','H₂O','NaCl'],c:2},{q:'भारत का राष्ट्रीय पशु कौन है?',a:['शेर','बाघ','हाथी','मोर'],c:1}];
+function page(p){$$('.page').forEach(x=>x.classList.remove('active'));$('#page-'+p).classList.add('active');$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('#crumb').textContent=({home:'होम',classes:'कक्षाएँ',tests:'ऑनलाइन टेस्ट',papers:'मॉडल पेपर',results:'मेरा रिजल्ट',profile:'मेरी प्रोफाइल',admin:'एडमिन'})[p]||p;$('#sidebar').classList.remove('open')}
+$$('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));$$('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+function chooseClass(n){selectedClass=n;$('#classCaption').textContent='कक्षा '+n+' के विषय चुनें।';$('#subjectsPanel').style.display='block';$('#chapterPanel').style.display='none';$('#subjectTitle').textContent='कक्षा '+n+' के विषय';$('#subjectList').innerHTML=subjects[n].map(s=>`<button class="subject" data-subject="${s}">📘 ${s}</button>`).join('');$$('[data-subject]').forEach(b=>b.onclick=()=>showChapters(b.dataset.subject));}
+$$('[data-class]').forEach(b=>b.onclick=()=>{page('classes');chooseClass(b.dataset.class)});
+function showChapters(s){$('#chapterPanel').style.display='block';$('#chapterTitle').textContent=s+' – अध्याय';$('#chapterList').innerHTML=['अध्याय 1 – परिचय','अध्याय 2 – मुख्य अवधारणाएँ','अध्याय 3 – अभ्यास प्रश्न'].map(x=>`<div class="subject">📄 ${x}<div class="muted">नोट्स एडमिन द्वारा जोड़े जाने पर यहाँ उपलब्ध होंगे।</div></div>`).join('')}
+function showQ(){let q=sample[current];$('#testProgress').textContent=`प्रश्न ${current+1} / ${sample.length}`;$('#questionText').textContent=q.q;$('#answers').innerHTML=q.a.map((a,i)=>`<button class="answer" data-answer="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join('');chosen=null;$('#testStatus').textContent='';$$('[data-answer]').forEach(b=>b.onclick=()=>{chosen=Number(b.dataset.answer);$$('[data-answer]').forEach(x=>x.classList.toggle('selected',x===b))});$('#nextQuestion').textContent=current===sample.length-1?'रिजल्ट देखें':'अगला प्रश्न'}
+$('#startTest').onclick=()=>{current=0;score=0;$('#testPanel').style.display='block';showQ()};$('#nextQuestion').onclick=()=>{if(chosen===null){$('#testStatus').textContent='कृपया एक उत्तर चुनें।';return}if(chosen===sample[current].c)score++;if(current<sample.length-1){current++;showQ()}else{$('#questionText').textContent='टेस्ट पूरा हुआ!';$('#answers').innerHTML='';$('#testProgress').textContent='आपका परिणाम';$('#testStatus').textContent=`आपका स्कोर: ${score} / ${sample.length}`;$('#nextQuestion').style.display='none';$('#resultText').textContent=`नमूना टेस्ट स्कोर: ${score} / ${sample.length}`;}};
+$('#loginBtn').onclick=()=>{if(window.studyUser){signOut(auth).catch(()=>{});return}authMode='login';authUI()};$('#closeAuth').onclick=()=>$('#authModal').classList.remove('show');$('#switchAuth').onclick=()=>{authMode=authMode==='login'?'register':'login';authUI()};function authUI(){$('#authTitle').textContent=authMode==='login'?'STUDY POINT – लॉगिन':'STUDY POINT – नया खाता';$('#submitAuth').textContent=authMode==='login'?'लॉगिन':'रजिस्टर';$('#switchAuth').textContent=authMode==='login'?'नया खाता बनाएँ':'पहले से खाता है? लॉगिन करें';$('#authStatus').textContent='';$('#authModal').classList.add('show')}
 </script>
-
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getDatabase, ref, set, update, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-import {
-  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  sendPasswordResetEmail, onAuthStateChanged, signOut, updateProfile,
-  sendEmailVerification
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDLsNNci76xN7uy22PnljhGio48KwFJCGg",
-  authDomain: "genva-ai.firebaseapp.com",
-  projectId: "genva-ai",
-  storageBucket: "genva-ai.firebasestorage.app",
-  messagingSenderId: "807828608056",
-  appId: "1:807828608056:web:41ee43ca8f9e7202cec2cd",
-  measurementId: "G-9NTWH18DB9",
-  databaseURL: "https://genva-ai-default-rtdb.asia-southeast1.firebasedatabase.app"
-};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const database = getDatabase(app);
-let authMode = "login";
-let currentUser = null;
-const $ = s => document.querySelector(s);
-const isHindi = () => document.documentElement.lang === 'hi';
-const say = (en, hi) => isHindi() ? hi : en;
-
-function ensureFields() {
-  const modal = document.querySelector('.modal');
-  let fields = document.getElementById('genvaAuthFields');
-  if (!fields) {
-    fields = document.createElement('div');
-    fields.id = 'genvaAuthFields'; fields.className = 'auth-fields';
-    fields.innerHTML = `
-      <input id="genvaName" type="text" autocomplete="name" placeholder="Full name" aria-label="Full name" style="display:none">
-      <input id="genvaPhone" type="tel" autocomplete="tel" placeholder="Phone number (optional)" aria-label="Phone number" style="display:none">
-      <input id="genvaEmail" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address">
-      <input id="genvaPassword" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)" aria-label="Password">
-      <div class="auth-status" id="genvaAuthStatus" role="status"></div>
-      <button class="auth-switch" id="genvaAuthSwitch" type="button"></button>`;
-    modal.insertBefore(fields, modal.querySelector('.modal-actions'));
-  }
-  return fields;
-}
-function authMarkup() {
-  document.getElementById('demoBtn').style.display = '';
-  document.getElementById('modalTitle').textContent = authMode === 'login' ? say('GENVA AI — Login','GENVA AI — लॉग इन') : say('GENVA AI — Register','GENVA AI — रजिस्टर');
-  document.getElementById('modalDesc').textContent = authMode === 'login' ? say('Sign in with your email and password.','अपने ईमेल और पासवर्ड से लॉग इन करें।') : say('Create your account with your name, email and password.','अपना नाम, ईमेल और पासवर्ड देकर अकाउंट बनाएँ।');
-  document.getElementById('promptLabel').style.display = 'none';
-  document.getElementById('promptInput').style.display = 'none';
-  document.getElementById('modalNotice').textContent = say('Your account is secured by Firebase Authentication.','आपका अकाउंट Firebase Authentication से सुरक्षित है।');
-  const fields = ensureFields(); fields.style.display = 'grid';
-  const name = document.getElementById('genvaName'); name.style.display = authMode === 'register' ? 'block' : 'none'; name.required = authMode === 'register';
-  name.placeholder = say('Full name','पूरा नाम');
-  const phone = document.getElementById('genvaPhone'); phone.style.display = authMode === 'register' ? 'block' : 'none'; phone.required = false; phone.placeholder = say('Phone number (optional)','फोन नंबर (वैकल्पिक)');
-  document.getElementById('genvaEmail').placeholder = say('Email address','ईमेल पता');
-  document.getElementById('genvaPassword').placeholder = say('Password (at least 6 characters)','पासवर्ड (कम से कम 6 अक्षर)');
-  document.getElementById('genvaAuthStatus').textContent = '';
-  const switcher = document.getElementById('genvaAuthSwitch');
-  switcher.textContent = authMode === 'login' ? say('New here? Register','नए हैं? रजिस्टर करें') : say('Already registered? Login','पहले से अकाउंट है? लॉग इन करें');
-  switcher.onclick = () => { authMode = authMode === 'login' ? 'register' : 'login'; authMarkup(); };
-  document.getElementById('demoBtn').textContent = authMode === 'login' ? say('Login','लॉग इन') : say('Create account','अकाउंट बनाएँ');
-  document.getElementById('demoBtn').onclick = submitAuth;
-  document.getElementById('modalWrap').classList.add('show');
-}
-window.openGenvaAuth = authMarkup;
-window.openGenvaRegister = () => { authMode = 'register'; authMarkup(); };
-
-function friendlyError(error) {
-  const map = {
-    'auth/email-already-in-use':'This email is already registered. Please login.',
-    'auth/invalid-email':'Please enter a valid email address.',
-    'auth/weak-password':'Choose a password with at least 6 characters.',
-    'auth/invalid-credential':'Email or password is incorrect.',
-    'auth/user-not-found':'No account was found for this email.',
-    'auth/requires-recent-login':'For security, log out and log in again, then retry this change.',
-    'auth/too-many-requests':'Too many attempts. Please try again later.',
-    'auth/network-request-failed':'Network error. Check your internet connection.',
-    'PERMISSION_DENIED':'Database access was denied. Check that your Realtime Database rules are published.'
-  };
-  return map[error.code] || error.message || 'Something went wrong. Please try again.';
-}
-async function submitAuth() {
-  const email = document.getElementById('genvaEmail').value.trim();
-  const password = document.getElementById('genvaPassword').value;
-  const fullName = document.getElementById('genvaName').value.trim();
-  const phoneNumber = document.getElementById('genvaPhone').value.trim();
-  const status = document.getElementById('genvaAuthStatus'); status.textContent = say('Please wait…','कृपया इंतज़ार करें…');
-  try {
-    if (!email || !password) throw new Error(say('Enter your email and password.','ईमेल और पासवर्ड भरें।'));
-    if (authMode === 'register' && !fullName) throw new Error(say('Enter your full name.','अपना पूरा नाम लिखें।'));
-    if (authMode === 'register') {
-      const credential = await createUserWithEmailAndPassword(auth, email, password);
-      await updateProfile(credential.user, { displayName: fullName });
-      await set(ref(database, `users/${credential.user.uid}/profile`), { fullName, email: credential.user.email, phoneNumber, phoneVerified: false, createdAt: Date.now(), lastLoginAt: Date.now(), emailVerified: credential.user.emailVerified });
-      status.textContent = say('Account created.','अकाउंट बन गया।');
-    } else {
-      const credential = await signInWithEmailAndPassword(auth, email, password);
-      await update(ref(database, `users/${credential.user.uid}/profile`), { email: credential.user.email, lastLoginAt: Date.now(), fullName: credential.user.displayName || '' });
-      status.textContent = say('Login successful.','लॉग इन सफल रहा।');
-    }
-    setTimeout(() => document.getElementById('modalWrap').classList.remove('show'), 500);
-  } catch (e) { status.textContent = friendlyError(e); }
-}
-
-function showAccountPanel(kind) {
-  if (!currentUser && kind === 'profile') { authMarkup(); return; }
-  const title = document.getElementById('modalTitle');
-  const desc = document.getElementById('modalDesc');
-  const notice = document.getElementById('modalNotice');
-  document.getElementById('promptLabel').style.display = 'none';
-  document.getElementById('promptInput').style.display = 'none';
-  document.getElementById('demoBtn').style.display = 'none';
-  let fields = ensureFields(); fields.style.display = 'none';
-  let panel = document.getElementById('genvaAccountFields');
-  if (!panel) { panel = document.createElement('div'); panel.id = 'genvaAccountFields'; panel.className = 'account-fields'; document.querySelector('.modal').insertBefore(panel, document.querySelector('.modal-actions')); }
-  panel.style.display = 'grid';
-  if (kind === 'profile') {
-    title.textContent = say('My Profile','मेरी प्रोफ़ाइल'); desc.textContent = say('Your account information','आपके अकाउंट की जानकारी');
-    const created = currentUser.metadata?.creationTime ? new Date(currentUser.metadata.creationTime).toLocaleString() : '—';
-    const name = currentUser.displayName || '';
-    panel.innerHTML = `
-      <div class="account-row"><label>${say('Full name','पूरा नाम')}</label><input id="editFullName" value=""></div>
-      <div class="profile-detail"><b>Email</b><span id="profileEmailValue"></span></div>
-      <div class="profile-detail"><b>${say('Phone number','फोन नंबर')}</b><span id="profilePhoneValue">—</span></div>
-      <div class="profile-detail"><b>${say('Account ID','अकाउंट ID')}</b><span id="profileUidValue"></span></div>
-      <div class="profile-detail"><b>${say('Account created','अकाउंट बना')}</b><span>${created}</span></div>
-      <div class="profile-detail"><b>${say('Email verification','ईमेल सत्यापन')}</b><span>${currentUser.emailVerified ? say('Verified','सत्यापित') : say('Not verified','सत्यापित नहीं')}</span></div>
-      <div class="account-actions"><button id="saveProfileBtn">${say('Save profile','प्रोफ़ाइल सेव करें')}</button><button id="verifyEmailBtn">${say('Send verification email','वेरिफिकेशन ईमेल भेजें')}</button></div>
-      <div class="account-status" id="accountStatus"></div>`;
-    document.getElementById('editFullName').value = name;
-    document.getElementById('profileEmailValue').textContent = currentUser.email || '—';
-    document.getElementById('profileUidValue').textContent = currentUser.uid;
-    get(ref(database,`users/${currentUser.uid}/profile/phoneNumber`)).then(snap=>{document.getElementById('profilePhoneValue').textContent=snap.val()||'—';}).catch(()=>{});
-    document.getElementById('saveProfileBtn').onclick = async () => {
-      const fullName = document.getElementById('editFullName').value.trim(); const s = document.getElementById('accountStatus');
-      if (!fullName) { s.textContent = say('Enter your name.','अपना नाम लिखें।'); return; }
-      try { await updateProfile(currentUser,{displayName:fullName}); await update(ref(database,`users/${currentUser.uid}/profile`),{fullName,email:currentUser.email}); s.textContent=say('Profile updated.','प्रोफ़ाइल अपडेट हो गई।'); document.getElementById('avatarBtn').textContent=fullName.charAt(0).toUpperCase(); }
-      catch(e){s.textContent=friendlyError(e);}
-    };
-    document.getElementById('verifyEmailBtn').onclick = async () => { const s=document.getElementById('accountStatus'); try { await sendEmailVerification(currentUser); s.textContent=say('Verification email sent. Check your inbox.','वेरिफिकेशन ईमेल भेज दिया गया है। Inbox देखें।'); } catch(e){s.textContent=friendlyError(e);} };
-  } else {
-    title.textContent = say('Settings','सेटिंग्स'); desc.textContent = say('Language and account recovery','भाषा और अकाउंट रिकवरी');
-    panel.innerHTML = `
-      <div class="account-row"><label>${say('Website language','वेबसाइट की भाषा')}</label><select id="settingLanguage"><option value="en">English</option><option value="hi">हिंदी</option></select></div>
-      <div class="profile-detail"><b>${say('Forgot Password','पासवर्ड भूल गए')}</b>${say('Enter your registered email. Firebase will send a secure password-reset link to that email.','अपना रजिस्टर्ड ईमेल लिखें। Firebase उस ईमेल पर पासवर्ड रीसेट करने का सुरक्षित लिंक भेजेगा।')}</div>
-      <div class="account-row"><label>${say('Registered email address','रजिस्टर्ड ईमेल पता')}</label><input id="recoveryEmail" type="email" autocomplete="email" value="${currentUser?.email || ''}" placeholder="name@example.com"></div>
-      <div class="account-actions"><button id="forgotFromSettings">${say('Send password reset link','पासवर्ड रीसेट लिंक भेजें')}</button></div>
-      <div class="account-status" id="accountStatus" role="status"></div>
-      <div class="profile-detail">${say('For security, password recovery is sent only to your registered email address.','सुरक्षा के लिए पासवर्ड रीसेट लिंक केवल आपके रजिस्टर्ड ईमेल पर भेजा जाता है।')}</div>`;
-    document.getElementById('settingLanguage').value = isHindi() ? 'hi' : 'en';
-    document.getElementById('settingLanguage').onchange = e => { if ((e.target.value==='hi') !== isHindi()) document.getElementById('langBtn').click(); };
-    document.getElementById('forgotFromSettings').onclick = async () => {
-      const email=document.getElementById('recoveryEmail').value.trim(), status=document.getElementById('accountStatus');
-      if(!email){status.textContent=say('Enter your registered email address.','अपना रजिस्टर्ड ईमेल पता लिखें।');return;}
-      status.textContent=say('Sending reset link…','रीसेट लिंक भेजा जा रहा है…');
-      try { await sendPasswordResetEmail(auth,email); status.textContent=say('Password reset link sent. Check your inbox and spam folder.','पासवर्ड रीसेट लिंक भेज दिया गया है। Inbox और Spam फ़ोल्डर देखें।'); }
-      catch(e){status.textContent=friendlyError(e);}
-    };
-  }
-  notice.textContent = say('Account changes are saved securely with Firebase.','अकाउंट में बदलाव Firebase के ज़रिए सेव होते हैं।');
-  document.getElementById('modalWrap').classList.add('show');
-}
-window.openGenvaSettings = () => showAccountPanel('settings');
-
-onAuthStateChanged(auth, async user => {
-  currentUser = user; window.genvaSignedIn = !!user;
-  const btn = document.getElementById('loginBtn'); const register = document.getElementById('registerBtn');
-  const avatar = document.getElementById('avatarBtn'); const menu = document.getElementById('profileMenu');
-  const emailLabel = document.getElementById('profileEmail');
-  if (user) {
-    btn.textContent = say('Logout','लॉग आउट'); btn.onclick = async () => { try { await signOut(auth); menu.classList.remove('show'); } catch(e) { alert(friendlyError(e)); } };
-    register.style.display = 'none';
-    avatar.textContent = (user.displayName || user.email || 'G').slice(0,1).toUpperCase(); avatar.title='Profile menu';
-    emailLabel.textContent = user.displayName ? `${user.displayName} · ${user.email}` : (user.email || 'Signed in');
-    try { await update(ref(database,`users/${user.uid}/profile`),{email:user.email,fullName:user.displayName||'',lastLoginAt:Date.now(),emailVerified:user.emailVerified}); } catch(e) { console.warn('Profile sync issue',e); }
-    const pending = window.genvaPendingTool; if (pending) { window.genvaPendingTool=null; document.getElementById('modalWrap').classList.remove('show'); if(window.openTool) window.openTool(pending); }
-  } else {
-    btn.textContent = say('Login','लॉग इन'); btn.onclick = () => { authMode='login'; authMarkup(); };
-    register.style.display = ''; avatar.textContent='G'; avatar.title='Login to open profile'; emailLabel.textContent='Guest'; menu.classList.remove('show');
-  }
-});
-document.getElementById('registerBtn').addEventListener('click', () => { authMode='register'; authMarkup(); });
-document.getElementById('avatarBtn').addEventListener('click', () => {
-  if (!window.genvaSignedIn) { authMode='login'; authMarkup(); return; }
-  document.getElementById('profileMenu').classList.toggle('show');
-});
-document.querySelectorAll('[data-profile]').forEach(item => item.addEventListener('click', () => {
-  const action=item.dataset.profile; document.getElementById('profileMenu').classList.remove('show');
-  if(action==='logout'){document.getElementById('loginBtn').click();return;}
-  if(action==='profile' || action==='settings'){showAccountPanel(action);return;}
-  if(typeof window.openTool==='function') window.openTool(action);
-}));
-// Close dropdowns and the mobile sidebar when tapping outside.
-document.addEventListener('click', e => {
-  const menu=document.getElementById('profileMenu'), wrap=document.querySelector('.profile-wrap');
-  if(menu && wrap && !wrap.contains(e.target)) menu.classList.remove('show');
-  const sidebar=document.getElementById('sidebar'), menuBtn=document.getElementById('menuBtn');
-  if(sidebar?.classList.contains('open') && !sidebar.contains(e.target) && !menuBtn?.contains(e.target)) sidebar.classList.remove('open');
-});
-document.addEventListener('keydown', e => { if(e.key==='Escape'){document.getElementById('profileMenu')?.classList.remove('show');document.getElementById('sidebar')?.classList.remove('open');document.getElementById('modalWrap')?.classList.remove('show');} });
+import{initializeApp}from'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}from'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+const firebaseConfig={apiKey:'AIzaSyDLsNNci76xN7uy22PnljhGio48KwFJCGg',authDomain:'genva-ai.firebaseapp.com',projectId:'genva-ai',storageBucket:'genva-ai.firebasestorage.app',messagingSenderId:'807828608056',appId:'1:807828608056:web:41ee43ca8f9e7202cec2cd',measurementId:'G-9NTWH18DB9'};const app=initializeApp(firebaseConfig);const auth=getAuth(app);window.studyUser=null;
+$('#submitAuth').onclick=async()=>{const email=$('#email').value.trim(),password=$('#password').value;$('#authStatus').textContent='कृपया प्रतीक्षा करें…';try{if(!email||!password)throw new Error('ईमेल और पासवर्ड भरें।');if(authMode==='register')await createUserWithEmailAndPassword(auth,email,password);else await signInWithEmailAndPassword(auth,email,password);$('#authStatus').textContent='सफल!';setTimeout(()=>$('#authModal').classList.remove('show'),500)}catch(e){const m={'auth/email-already-in-use':'यह ईमेल पहले से रजिस्टर है।','auth/invalid-email':'सही ईमेल पता डालें।','auth/weak-password':'पासवर्ड कम से कम 6 अक्षर का रखें।','auth/invalid-credential':'ईमेल या पासवर्ड सही नहीं है।','auth/network-request-failed':'इंटरनेट कनेक्शन जाँचें।'};$('#authStatus').textContent=m[e.code]||e.message}};
+onAuthStateChanged(auth,user=>{window.studyUser=user;$('#loginBtn').textContent=user?'लॉगआउट':'लॉगिन / रजिस्टर';$('#profileEmail').textContent=user?(user.email||'लॉगिन विद्यार्थी'):'अभी लॉगिन नहीं है';});window.signOut=signOut;
 </script>
-
-</body>
-</html>
+</body></html>
