@@ -70,13 +70,22 @@ const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 let lang='en';
 const names={video:['AI Video Generator','Describe a video you want to create.','Your video prompt'],image:['AI Image Generator','Describe the image you want to create.','Your image prompt'],voice:['AI Voice Studio','Paste text for a future voiceover tool.','Text for voiceover'],script:['AI Script Writer','Describe your topic, audience and video length.','Script topic'],editor:['AI Video Editor','Video editing tools will be added in a future update.','What would you like to edit?'],avatar:['AI Avatar','AI avatar creation will be added later.','Describe your avatar'],subtitle:['AI Subtitles','Subtitle tools will be added later.','Video or subtitle details'],background:['Background Remover','Image tools will be added later.','Image details'],history:['My Creations','Your generated projects will appear here after generation is connected.','Search your creations'],credits:['Credits & Plans','Credit plans will be added when generation costs are configured.',''],settings:['Settings','Language and account settings.','']};
 function openTool(key){if(!window.genvaSignedIn){window.genvaPendingTool=key;if(window.openGenvaAuth)window.openGenvaAuth();return;}let authFields=$("#genvaAuthFields");if(authFields)authFields.style.display="none";$("#demoBtn").style.display="";let n=names[key]||names.video;$('#modalTitle').textContent=n[0];$('#modalDesc').textContent=n[1];$('#promptLabel').textContent=n[2];$('#promptInput').value='';$('#promptInput').style.display=n[2]?'block':'none';$('#promptLabel').style.display=n[2]?'block':'none';$('#modalWrap').classList.add('show');$('#sidebar').classList.remove('open')}
-$$('[data-tool]').forEach(b=>b.addEventListener('click',()=>{ $$('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');openTool(b.dataset.tool)}));
+$$('[data-tool]').forEach(b=>b.addEventListener('click',()=>{ $('#sidebar').classList.remove('open'); $$('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');openTool(b.dataset.tool)}));
 $$('[data-card]').forEach(c=>c.addEventListener('click',()=>openTool(c.dataset.card)));
 $$('[data-open-tool]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.openTool)));
 $('#closeModal').onclick=()=>$('#modalWrap').classList.remove('show');
 $('#modalWrap').addEventListener('click',e=>{if(e.target.id==='modalWrap')$('#modalWrap').classList.remove('show')});
 $('#demoBtn').onclick=()=>{ $('#modalNotice').textContent=lang==='en'?'This is a front-end preview. Connect a secure AI API on the server to generate real content.':'यह फ्रंट-एंड प्रीव्यू है। असली कंटेंट बनाने के लिए सर्वर पर सुरक्षित AI API जोड़नी होगी।'; };
-$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#menuBtn').onclick=(e)=>{e.stopPropagation();$('#sidebar').classList.toggle('open');};
+document.addEventListener('click',e=>{
+  const sidebar=$('#sidebar'), menuButton=$('#menuBtn');
+  if(sidebar.classList.contains('open') && !sidebar.contains(e.target) && !menuButton.contains(e.target)){
+    sidebar.classList.remove('open');
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sidebar').classList.remove('open');});
+$$('[data-page="home"]').forEach(b=>b.addEventListener('click',()=>$('#sidebar').classList.remove('open')));
+
 function setLang(){lang=lang==='en'?'hi':'en';document.documentElement.lang=lang;$$('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);$$('[data-en-html]').forEach(el=>el.innerHTML=el.dataset[lang+'Html']);$('#langBtn').textContent=lang==='en'?'हिंदी':'English';$('#loginBtn').textContent=lang==='en'?'Sign in':'लॉग इन';}
 $('#langBtn').onclick=setLang;
 $('#loginBtn').onclick=()=>{ if(window.openGenvaAuth) window.openGenvaAuth(); };
